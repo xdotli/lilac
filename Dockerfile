@@ -4,7 +4,7 @@ FROM python:3.11-slim-bullseye
 ENV PYTHONUNBUFFERED True
 
 # Adds GCC and other build tools so we can compile hnswlib and other native/C++ deps.
-RUN apt-get update --fix-missing && apt-get install -y --fix-missing build-essential && \
+RUN apt-get update --fix-missing && apt-get install -y --fix-missing build-essential zlib1g-dev && \
   rm -rf /var/lib/apt/lists/*
 
 # Set the working directory in the container.
